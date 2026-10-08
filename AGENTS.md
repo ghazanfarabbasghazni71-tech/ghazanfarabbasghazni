@@ -8,3 +8,10 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Portfolio architecture
+- Keep portfolio content data in src/lib/portfolio.ts and shared presentation in src/components/portfolio so factual content and page design stay separate.
+- Give every major content section a dedicated TanStack route and unique leaf head metadata so pages remain shareable and indexable.
+- Use the supplied portrait through its Lovable Assets pointer and generated book imagery through bundled imports so media stays managed.
+- Keep unavailable literary texts explicitly unavailable; expose reading tools on the supplied essay title and description without inventing works.
+- Keep contact limited to supplied public links until a real delivery address is provided; do not simulate message delivery.
