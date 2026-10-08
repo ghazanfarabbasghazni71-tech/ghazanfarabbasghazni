@@ -3,3 +3,6 @@
 - [x] Build About, Literature, Poetry, Prose, Philosophy, Projects, Journey, Book and Contact pages with factual supplied content.
 - [x] Add accessible navigation, archive filtering, reading controls and route metadata.
 - [x] Verify desktop/mobile layout and navigation.
+- [ ] Correct Urdu typography throughout the portfolio.
+- [ ] Rename the planned collection to Khalwat / خلوت and install the new portrait cover.
+- [ ] Verify the revised cover and Urdu rendering on desktop and mobile.
