@@ -1,0 +1,5 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { PageTitle, Timeline } from '@/components/portfolio/shared';
+import { pageHead } from '@/lib/portfolio';
+export const Route=createFileRoute('/journey')({head:()=>pageHead('The Journey','From first poems in 2021 to the 2026 Pakistan Youth Laureate finalist milestone: Ghazni’s evolving creative journey.'),component:Journey});
+function Journey(){return <main className="content-wrap"><PageTitle eyebrow="Becoming, not arriving" title="A journey still unfolding." description="Small beginnings, deliberate study, and work that continues to take shape. A few moments along the way."/><div className="page-content"><Timeline/><div className="section"><h2>Pakistan Youth Laureate — Finalist</h2><p className="fine-copy">In 2026, original Urdu nazms accompanied by English translations were submitted to the Pakistan Youth Laureate competition. Ghazni was selected as a finalist.</p><p className="fine-copy">One submitted nazm is titled <span className="urdu text-primary" lang="ur" dir="rtl">سبز کچھوا</span>. This milestone is recorded as finalist status, not a claim to the laureate title.</p></div></div></main>}
