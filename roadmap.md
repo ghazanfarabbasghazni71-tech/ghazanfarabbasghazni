@@ -6,3 +6,4 @@
 - [ ] Correct Urdu typography throughout the portfolio.
 - [ ] Rename the planned collection to Khalwat / خلوت and install the new portrait cover.
 - [ ] Verify the revised cover and Urdu rendering on desktop and mobile.
+- [ ] Improve phone layouts, padding, margins, and text wrapping throughout.
