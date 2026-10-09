@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { SiteHeader, SiteFooter } from "@/components/portfolio/shared";
+import { MotionLayer } from "@/components/portfolio/motion";
 import urduFont from "@/assets/noto-nastaliq-urdu.ttf.asset.json";
 import { themeBootstrap } from "@/lib/theme";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -127,6 +128,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <MotionLayer />
       <SiteHeader />
       <Outlet />
       <SiteFooter />
