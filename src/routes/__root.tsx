@@ -13,7 +13,6 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { SiteHeader, SiteFooter } from "@/components/portfolio/shared";
 import { MotionLayer } from "@/components/portfolio/motion";
-import urduFont from "@/assets/noto-nastaliq-urdu.ttf.asset.json";
 import { themeBootstrap } from "@/lib/theme";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -83,7 +82,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Ghazanfar Abbas | Ghazniؔ" },
-      { name: "description", content: "The literary and creative world of Ghazanfar Abbas, known as Ghazniؔ." },
+      { name: "description", content: "Portfolio of Ghazanfar Abbas, a software engineering student, Urdu poet and writer from Sindh, known as Ghazniؔ." },
       { name: "author", content: "Ghazanfar Abbas" },
       { property: "og:title", content: "Ghazanfar Abbas | Ghazniؔ" },
       { property: "og:description", content: "The literary and creative world of Ghazanfar Abbas, known as Ghazniؔ." },
@@ -97,7 +96,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
-      { rel: "preload", href: urduFont.url, as: "font", type: "font/ttf", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" },
     ],
   }),
@@ -128,9 +126,12 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <a href="#main-content" className="skip-link">Skip to main content</a>
       <MotionLayer />
       <SiteHeader />
-      <Outlet />
+      <div id="main-content" tabIndex={-1}>
+        <Outlet />
+      </div>
       <SiteFooter />
     </QueryClientProvider>
   );

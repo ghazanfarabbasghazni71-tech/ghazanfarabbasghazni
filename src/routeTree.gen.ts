@@ -12,13 +12,17 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as BookRouteImport } from './routes/book'
+import { Route as CaseStudyRouteImport } from './routes/case-study'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as JourneyRouteImport } from './routes/journey'
 import { Route as LiteratureRouteImport } from './routes/literature'
 import { Route as PhilosophyRouteImport } from './routes/philosophy'
 import { Route as PoetryRouteImport } from './routes/poetry'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ProseRouteImport } from './routes/prose'
+import { Route as ResumeRouteImport } from './routes/resume'
+import { Route as SkillsRouteImport } from './routes/skills'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -35,9 +39,19 @@ const BookRoute = BookRouteImport.update({
   path: '/book',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CaseStudyRoute = CaseStudyRouteImport.update({
+  id: '/case-study',
+  path: '/case-study',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExperienceRoute = ExperienceRouteImport.update({
+  id: '/experience',
+  path: '/experience',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JourneyRoute = JourneyRouteImport.update({
@@ -70,43 +84,65 @@ const ProseRoute = ProseRouteImport.update({
   path: '/prose',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResumeRoute = ResumeRouteImport.update({
+  id: '/resume',
+  path: '/resume',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SkillsRoute = SkillsRouteImport.update({
+  id: '/skills',
+  path: '/skills',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/book': typeof BookRoute
+  '/case-study': typeof CaseStudyRoute
   '/contact': typeof ContactRoute
+  '/experience': typeof ExperienceRoute
   '/journey': typeof JourneyRoute
   '/literature': typeof LiteratureRoute
   '/philosophy': typeof PhilosophyRoute
   '/poetry': typeof PoetryRoute
   '/projects': typeof ProjectsRoute
   '/prose': typeof ProseRoute
+  '/resume': typeof ResumeRoute
+  '/skills': typeof SkillsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/book': typeof BookRoute
+  '/case-study': typeof CaseStudyRoute
   '/contact': typeof ContactRoute
+  '/experience': typeof ExperienceRoute
   '/journey': typeof JourneyRoute
   '/literature': typeof LiteratureRoute
   '/philosophy': typeof PhilosophyRoute
   '/poetry': typeof PoetryRoute
   '/projects': typeof ProjectsRoute
   '/prose': typeof ProseRoute
+  '/resume': typeof ResumeRoute
+  '/skills': typeof SkillsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/book': typeof BookRoute
+  '/case-study': typeof CaseStudyRoute
   '/contact': typeof ContactRoute
+  '/experience': typeof ExperienceRoute
   '/journey': typeof JourneyRoute
   '/literature': typeof LiteratureRoute
   '/philosophy': typeof PhilosophyRoute
   '/poetry': typeof PoetryRoute
   '/projects': typeof ProjectsRoute
   '/prose': typeof ProseRoute
+  '/resume': typeof ResumeRoute
+  '/skills': typeof SkillsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -114,50 +150,66 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/book'
+    | '/case-study'
     | '/contact'
+    | '/experience'
     | '/journey'
     | '/literature'
     | '/philosophy'
     | '/poetry'
     | '/projects'
     | '/prose'
+    | '/resume'
+    | '/skills'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/book'
+    | '/case-study'
     | '/contact'
+    | '/experience'
     | '/journey'
     | '/literature'
     | '/philosophy'
     | '/poetry'
     | '/projects'
     | '/prose'
+    | '/resume'
+    | '/skills'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/book'
+    | '/case-study'
     | '/contact'
+    | '/experience'
     | '/journey'
     | '/literature'
     | '/philosophy'
     | '/poetry'
     | '/projects'
     | '/prose'
+    | '/resume'
+    | '/skills'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   BookRoute: typeof BookRoute
+  CaseStudyRoute: typeof CaseStudyRoute
   ContactRoute: typeof ContactRoute
+  ExperienceRoute: typeof ExperienceRoute
   JourneyRoute: typeof JourneyRoute
   LiteratureRoute: typeof LiteratureRoute
   PhilosophyRoute: typeof PhilosophyRoute
   PoetryRoute: typeof PoetryRoute
   ProjectsRoute: typeof ProjectsRoute
   ProseRoute: typeof ProseRoute
+  ResumeRoute: typeof ResumeRoute
+  SkillsRoute: typeof SkillsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -183,11 +235,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/case-study': {
+      id: '/case-study'
+      path: '/case-study'
+      fullPath: '/case-study'
+      preLoaderRoute: typeof CaseStudyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/experience': {
+      id: '/experience'
+      path: '/experience'
+      fullPath: '/experience'
+      preLoaderRoute: typeof ExperienceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/journey': {
@@ -232,6 +298,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProseRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/resume': {
+      id: '/resume'
+      path: '/resume'
+      fullPath: '/resume'
+      preLoaderRoute: typeof ResumeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/skills': {
+      id: '/skills'
+      path: '/skills'
+      fullPath: '/skills'
+      preLoaderRoute: typeof SkillsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -239,13 +319,17 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   BookRoute: BookRoute,
+  CaseStudyRoute: CaseStudyRoute,
   ContactRoute: ContactRoute,
+  ExperienceRoute: ExperienceRoute,
   JourneyRoute: JourneyRoute,
   LiteratureRoute: LiteratureRoute,
   PhilosophyRoute: PhilosophyRoute,
   PoetryRoute: PoetryRoute,
   ProjectsRoute: ProjectsRoute,
   ProseRoute: ProseRoute,
+  ResumeRoute: ResumeRoute,
+  SkillsRoute: SkillsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
